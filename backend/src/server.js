@@ -17,6 +17,13 @@ connectDB();
 
 app.use(express.json());
 
+//midleware
+
+app.use((req,res,next) => {
+  console.log("we just got a new request");
+  next();
+})
+
 app.use("/api/notes", notesRoutes);
 
 app.listen(5001, () => {
