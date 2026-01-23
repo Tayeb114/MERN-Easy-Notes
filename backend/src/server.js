@@ -2,6 +2,7 @@ import express from "express";
 import notesRoutes from "./routes/notesRoutes.js";
 import { connectDB } from "./config/db.js";
 import dotenv from 'dotenv'
+import rateLimiter from "./middleware/rateLimiter.js";
 
 dotenv.config();
 
@@ -14,13 +15,19 @@ const PORT = process.env.PORT || 5001;
 connectDB();
 
 
+//middleware
+//  this one convert the incomming client request json into a javascript object
+// Client sends JSON  ➜  express.json()  ➜  req.body becomes a JS object
+app.use(express.json()); // this middleware will parse JSON bodies: req.body
 
-app.use(express.json());
+// res.json works on outgoing reesponse coonvert js object -> json
+
+
+app.use(rateLimiter);  // enforce rate limit
 
 //midleware
-
 app.use((req,res,next) => {
-  console.log("we just got a new request");
+  console.log(`Req methid is ${req.method} & Req URL is ${req.url}`);
   next();
 })
 
