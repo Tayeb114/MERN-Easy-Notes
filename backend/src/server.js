@@ -11,10 +11,6 @@ const app = express();
 const PORT = process.env.PORT || 5001;
 
 
-
-connectDB();
-
-
 //middleware
 //  this one convert the incomming client request json into a javascript object
 // Client sends JSON  ➜  express.json()  ➜  req.body becomes a JS object
@@ -26,6 +22,7 @@ app.use(express.json()); // this middleware will parse JSON bodies: req.body
 app.use(rateLimiter);  // enforce rate limit
 
 //midleware
+
 app.use((req,res,next) => {
   console.log(`Req methid is ${req.method} & Req URL is ${req.url}`);
   next();
@@ -33,6 +30,12 @@ app.use((req,res,next) => {
 
 app.use("/api/notes", notesRoutes);
 
-app.listen(5001, () => {
+
+connectDB().then(() => {
+  app.listen(5001, () => {
   console.log("Server started on port", PORT);
 });
+})
+
+
+

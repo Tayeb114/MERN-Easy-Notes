@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: forest, cupcake, dark, light;
+}
+
+/* Customizing the forest theme directly in CSS */
+@custom-variant forest (&:where([data-theme="forest"], [data-theme="forest"] *));
+
+:root [data-theme="forest"] {
+  --color-primary: #1f6f4a;
+  --color-secondary: #2e7d32;
+  --color-accent: #81c784;
+  --color-neutral: #3d3d3d;
+  --color-base-100: #171212; /* Dark background for forest */
+  --color-info: #2094f3;
+  --color-success: #009485;
+  --color-warning: #ff9900;
+  --color-error: #ff5724;
+}
